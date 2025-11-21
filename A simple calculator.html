@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Task-2</title>
+    <style>
+        .container{
+            text-align:center;
+            }
+	.container1{
+            text-align:center;
+            }
+
+        .button1{
+            background-color:pink;
+            color:black;
+            border-color:black;
+            padding:10px 20px;
+            cursor:pointer;
+            }
+	.button2{
+            background-color:purple;
+            color:white;
+            border-color:white;
+            padding:10px 20px;
+            cursor:pointer;
+            }
+
+        .button1:hover{
+            background-color:white;
+            color:black;
+            border-color:black;
+            padding:10px 20px;
+            cursor:pointer;
+	    }
+	.button2:hover{
+            background-color:white;
+            color:black;
+            border-color:black;
+            padding:10px 20px;
+            cursor:pointer;
+	    }
+    </style>
+    </head>
+    <body>
+     	<h1 ALIGN="center"> A SIMPLE CALCULATOR</h1>
+     	<div class="container">
+     	<button class="button1" onclick="alert('Welcome to our simple calculator page')">WELCOME</button>
+     	<br>
+     	<br>
+	</div>
+	<div class="container1">
+	<input type="text" id="display" readonly>
+  	<br>
+	<br>
+    	<button class="button2" onclick="press('1')">1</button>
+    	<button class="button2" onclick="press('2')">2</button>
+    	<button class="button2" onclick="press('3')">3</button>
+    	<br>
+	<br>
+    	<button class="button2" onclick="press('4')">4</button>
+    	<button class="button2" onclick="press('5')">5</button>
+    	<button class="button2" onclick="press('6')">6</button>
+    	<br>
+	<br>
+    	<button class="button2" onclick="press('7')">7</button>
+    	<button class="button2" onclick="press('8')">8</button>
+    	<button class="button2" onclick="press('9')">9</button>
+	<br>
+	<br>
+      	<button class="button2" onclick="press('+')">+</button>
+    	<button class="button2" onclick="calculate()">=</button>
+    	<button class="button2" onclick="clearDisplay()">C</button>
+  	</div>
+
+  	<script>
+    	function press(value) 
+	{
+      	document.getElementById('display').value += value;
+    	}
+
+ 	function calculate() 
+	{
+      	const expression = document.getElementById('display').value;
+      	try {
+        const result = eval(expression); 
+        document.getElementById('display').value = result;
+      	} 
+	catch 
+	{
+        document.getElementById('display').value = "Error";
+      	}
+    	}
+
+    	function clearDisplay() 
+	{
+      	document.getElementById('display').value = "";
+    	}
+  	</script>
+  </body>
+</html>
